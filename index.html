@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShramSaathi - Workforce Assurance Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="bg-primary text-white p-3">
+        <div class="container">
+            <h1 class="h4">ShramSaathi</h1>
+            <img src="logo.png" alt=""width
+        </div>
+    </header>
+
+    <main class="container my-4">
+        <!-- Homepage_Section -->
+        <section id="home" class="screen">
+            <div class="text-center mb-5">
+                <h1>Welcome to ShramSathi</h1>
+                <p class="lead">Workforce Assurance Platform for Transparent and Fair Labor Management</p>
+            </div>
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <h3>What is ShramSaathi</h3>
+                    <p>ShramSaathi is a comprehensive workforce assurance platform designed to bridge the gap between contractors, workers, and government projects. It ensures transparency, fair wages, and timely payments in the construction and labor sectors.</p>
+                    <ul class="list-unstyled">
+                        <li>✓ Transparent wage calculation and payment tracking</li>
+                        <li>✓ Real-time attendance monitoring</li>
+                        <li>✓ Government project integration</li>
+                        <li>✓ Worker onboarding and verification</li>
+                        <li>✓ Rural-friendly design with offline capabilities</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h3>How It Works</h3>
+                    <ol class="text-start">
+                        <li><strong>Onboard Workers:</strong> Easily add workers with voice input and photo verification</li>
+                        <li><strong>Track Attendance:</strong> Supervisors mark daily attendance with large, touch-friendly buttons</li>
+                        <li><strong>Calculate Wages:</strong> Automatic wage computation based on attendance and daily rates</li>
+                        <li><strong>Ensure Payments:</strong> Platform holds funds in escrow for guaranteed payouts</li>
+                        <li><strong>Verify Transparency:</strong> Admin dashboard for monitoring contractor and worker details</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="text-center">
+                <button class="btn btn-primary btn-lg me-3" onclick="showScreen('login')">Contractor Login</button>
+                <button class="btn btn-secondary btn-lg" onclick="showScreen('adminLogin')">Admin Login</button>
+            </div>
+        </section>
+
+        <!-- Contractor_Login_Section -->
+        <section id="login" class="screen d-none">
+            <h2>Contractor Login</h2>
+            <form id="loginForm">
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email/Phone</label>
+                    <input type="text" class="form-control" id="email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg">Login</button>
+                <p><a href="#" onclick="showScreen('home')">Back to Home</a> | <a href="#">Forgot Password?</a> | <a href="#">Sign Up</a></p>
+            </form>
+        </section>
+
+        <!-- Admin_Login_Section -->
+        <section id="adminLogin" class="screen d-none">
+            <h2>Admin Login</h2>
+            <form id="adminLoginForm">
+                <div class="mb-3">
+                    <label for="adminEmail" class="form-label">Admin Email</label>
+                    <input type="email" class="form-control" id="adminEmail" required>
+                </div>
+                <div class="mb-3">
+                    <label for="adminPassword" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="adminPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg">Login</button>
+                <p><a href="#" onclick="showScreen('home')">Back to Home</a> | <a href="#">Forgot Password?</a></p>
+            </form>
+        </section>
+
+        <!-- Dashboard_Section -->
+        <section id="dashboard" class="screen d-none">
+            <h2>Dashboard</h2>
+            <p>Welcome, Contractor Name</p>
+            <div class="row">
+                <div class="col-md-3 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5>Worker Count</h5>
+                            <p>150 Workers</p>
+                            <button class="btn btn-secondary">View Details</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5>Attendance Today</h5>
+                            <p>95%</p>
+                            <button class="btn btn-secondary">Mark Attendance</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5>Wages Due</h5>
+                            <p>₹50,000</p>
+                            <button class="btn btn-secondary">Calculate</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5>Subscription Status</h5>
+                            <p>Active (Expires: 30 days)</p>
+                            <button class="btn btn-secondary">Renew</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-3">
+                <button class="btn btn-primary me-2" onclick="showScreen('onboard')">Add Worker</button>
+                <button class="btn btn-primary me-2" onclick="showScreen('attendance')">View Reports</button>
+                <button class="btn btn-primary me-2" onclick="showScreen('admin')">Admin</button>
+                <button class="btn btn-primary">Settings</button>
+            </div>
+        </section>
+
+        <!-- Onboard_Workers_Section -->
+        <section id="onboard" class="screen d-none">
+            <h2>Onboard Worker</h2>
+            <form id="onboardForm">
+                <div class="mb-3">
+                    <label for="workerName" class="form-label">Worker Name</label>
+                    <input type="text" class="form-control" id="workerName" required>
+                </div>
+                <div class="mb-3">
+                    <label for="phone" class="form-label">Phone Number</label>
+                    <input type="tel" class="form-control" id="phone" required>
+                </div>
+                <div class="mb-3">
+                    <label for="wage" class="form-label">Daily Wage</label>
+                    <select class="form-control" id="wage" required>
+                        <option>₹200</option>
+                        <option>₹300</option>
+                        <option>₹400</option>
+                        <option>₹500</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="project" class="form-label">Project Assignment</label>
+                    <select class="form-control" id="project" required>
+                        <option>Project A</option>
+                        <option>Project B</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg">Submit</button>
+            </form>
+            <div id="success" class="mt-3 d-none">
+                <p>Worker Onboarded! ID: WF-12345</p>
+                <button class="btn btn-secondary">Add Another</button>
+            </div>
+        </section>
+
+        <!-- Attendance_Tracking_Section -->
+        <section id="attendance" class="screen d-none">
+            <h2>Attendance for Today</h2>
+            <div class="mb-3">
+                <label>Project:</label>
+                <select class="form-control">
+                    <option>All</option>
+                    <option>Project A</option>
+                </select>
+            </div>
+            <ul class="list-group">
+                <li class="list-group-item d-flex justify-content-between">
+                    Worker 1 (WF-123) <div><button class="btn btn-success me-2">Present</button><button class="btn btn-danger me-2">Absent</button><button class="btn btn-warning">Late</button></div>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    Worker 2 (WF-124) <div><button class="btn btn-success me-2">Present</button><button class="btn btn-danger me-2">Absent</button><button class="btn btn-warning">Late</button></div>
+                </li>
+            </ul>
+            <div class="mt-3">
+                <button class="btn btn-primary">Submit Attendance</button>
+            </div>
+        </section>
+
+        <!-- Wage_Summary_Section -->
+        <section id="wage" class="screen d-none">
+            <h2>Wage Summary for This Week</h2>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <p>Total Workers: 150</p>
+                    <p>Total Wages: ₹75,000</p>
+                    <p>Average Daily Wage: ₹300</p>
+                </div>
+            </div>
+            <ul class="list-group">
+                <li class="list-group-item">Worker 1: Days Worked 5/7, Wage ₹1,500, Net ₹1,500</li>
+                <li class="list-group-item">Worker 2: Days Worked 6/7, Wage ₹1,800, Net ₹1,750</li>
+            </ul>
+            <div class="mt-3">
+                <button class="btn btn-primary">Export PDF</button>
+            </div>
+        </section>
+
+        <!-- Payment_Status_Section -->
+        <section id="payment" class="screen d-none">
+            <h2>Payment Assurance</h2>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <p>Pending Payments: ₹50,000</p>
+                    <p>Processed: ₹25,000</p>
+                    <p>Assurance Level: 80%</p>
+                    <div class="progress">
+                        <div class="progress-bar" style="width: 80%"></div>
+                    </div>
+                </div>
+            </div>
+            <ul class="list-group">
+                <li class="list-group-item">Worker 1: ₹1,500 - Paid</li>
+                <li class="list-group-item">Worker 2: ₹1,750 - Pending</li>
+            </ul>
+        </section>
+
+        <!-- Admin_Page_Section -->
+        <section id="admin" class="screen d-none">
+            <h2>Admin Dashboard - Transparency Verification</h2>
+            <div class="mb-4">
+                <h3>Contractor Details</h3>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Workers Assigned</th>
+                            <th>Tenders Won</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>C-001</td>
+                            <td>ABC Contractors</td>
+                            <td>abc@example.com</td>
+                            <td>150 (WF-123, WF-125, ...)</td>
+                            <td>T-101 (Road Construction)</td>
+                            <td>Active</td>
+                        </tr>
+                        <tr>
+                            <td>C-002</td>
+                            <td>XYZ Builders</td>
+                            <td>xyz@example.com</td>
+                            <td>200 (WF-124, WF-126, ...)</td>
+                            <td>T-102 (Bridge Building)</td>
+                            <td>Active</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="mb-4">
+                <h3>Govt Tenders</h3>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Tender ID</th>
+                            <th>Project Name</th>
+                            <th>Contractor Assigned</th>
+                            <th>Workers Assigned</th>
+                            <th>Value</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>T-101</td>
+                            <td>Road Construction</td>
+                            <td>ABC Contractors (C-001)</td>
+                            <td>150 Workers (WF-123, WF-125, ...)</td>
+                            <td>₹10,00,000</td>
+                            <td>Ongoing</td>
+                        </tr>
+                        <tr>
+                            <td>T-102</td>
+                            <td>Bridge Building</td>
+                            <td>XYZ Builders (C-002)</td>
+                            <td>200 Workers (WF-124, WF-126, ...)</td>
+                            <td>₹15,00,000</td>
+                            <td>Completed</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="mb-4">
+                <h3>Worker Details</h3>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Worker ID</th>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Contractor Assigned</th>
+                            <th>Project</th>
+                            <th>Attendance %</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>WF-123</td>
+                            <td>Worker 1</td>
+                            <td>+91-1234567890</td>
+                            <td>ABC Contractors (C-001)</td>
+                            <td>Road Construction (T-101)</td>
+                            <td>95%</td>
+                        </tr>
+                        <tr>
+                            <td>WF-124</td>
+                            <td>Worker 2</td>
+                            <td>+91-0987654321</td>
+                            <td>XYZ Builders (C-002)</td>
+                            <td>Bridge Building (T-102)</td>
+                            <td>90%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-light p-3 text-center">
+        <button class="btn btn-link" onclick="showScreen('login')">Logout</button> | <button class="btn btn-link">Help</button>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
